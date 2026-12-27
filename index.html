@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Ordás, ingeniero</title>
+<meta name="description" content="Eric Ordás, ingeniero de Telecomunicación. Visión por computador e inteligencia artificial aplicadas a la biomedicina.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3d3ce' d='M0 0h16v32H0z'/%3E%3Cpath d='M16 0h16v32H16z'/%3E%3Cpath d='M0 21c9 0 9-10 16-10' stroke='%23888' stroke-width='4' fill='none'/%3E%3Cpath d='M16 11c7 0 7 10 16 10' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="saltar" href="#investigacion">Saltar al contenido</a>
+
+<header>
+  <a class="nombre" href="#inicio">Eric Ordás</a>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu">
+    <a href="#investigacion">Investigación</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contacto">Contacto</a>
+    <a class="idioma" href="en.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<main>
+<!-- La portada son dos capas iguales: la imagen y, encima, su máscara. js/portada.js mueve el límite entre ellas. -->
+<section id="inicio" class="portada">
+  <div class="capa imagen">
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <canvas id="imagen" aria-hidden="true"></canvas>
+    <div class="texto">
+      <h1>Eric Ordás</h1>
+      <p>Ingeniero de Telecomunicación. Visión por computador e inteligencia artificial aplicadas a la biomedicina.</p>
+    </div>
+  </div>
+  <div class="capa mascara" aria-hidden="true"><div class="capa contra">
+    <canvas id="mascara"></canvas>
+    <div class="texto">
+      <b class="h1">Eric Ordás</b>
+      <p>Ingeniero de Telecomunicación. Visión por computador e inteligencia artificial aplicadas a la biomedicina.</p>
+    </div>
+  </div></div>
+  <div class="limite" aria-hidden="true"><span>Imagen</span><span>Máscara</span></div>
+</section>
+
+<section id="perfil" class="ancho perfil">
+  <p>Curso una doble titulación de máster entre la Universidad Politécnica de Madrid y Keio University, en Tokio. Investigo cómo reconocer estructuras muy finas en vídeo quirúrgico y, por mi cuenta, desarrollo aplicaciones completas, del análisis de datos a la interfaz.</p>
+</section>
+
+<section id="investigacion" class="ancho">
+  <h2>Investigación</h2>
+  <div class="entrada">
+    <h3>Segmentación del hilo de sutura en cirugía robótica</h3>
+    <div>
+      <p>Mi tesis de máster en Keio University consiste en que un modelo localice, píxel a píxel, el hilo de sutura en vídeos de prostatectomía asistida por robot.</p>
+      <p>Los datasets quirúrgicos existentes tratan el hilo como una clase menor. SutureSegBench, el que estoy construyendo, se dedica solo a él e incluye una comparativa de modelos y un protocolo para evaluar estructuras finas.</p>
+    </div>
+  </div>
+  <dl class="cifras">
+    <div><dt>fotogramas anotados, aproximadamente</dt><dd>3.000</dd></div>
+    <div><dt>de ancho tiene el hilo en la imagen</dt><dd>&lt; 10 px</dd></div>
+    <div><dt>familias de modelos: U-Net, DeepLabV3 y DINOv2</dt><dd>3</dd></div>
+  </dl>
+  <ol class="fases">
+    <li><h3>Anotar</h3><p>Un modelo propone cada máscara y se corrige a mano, fotograma a fotograma.</p></li>
+    <li><h3>Separar</h3><p>Los datos de entrenamiento y de prueba se separan en el tiempo, para que el modelo no se examine con imágenes casi idénticas.</p></li>
+    <li><h3>Entrenar</h3><p>Se compara entrenar desde cero con ajustar modelos ya entrenados.</p></li>
+    <li><h3>Evaluar</h3><p>IoU y Dice miden cuánto se solapan las máscaras. La distancia de Hausdorff, cuánto se aleja el contorno.</p></li>
+  </ol>
+  <figure class="demo">
+    <div>
+      <h3>Por qué es difícil</h3>
+      <p>La métrica habitual, la IoU, divide lo que coincide entre todo lo que cubren la predicción y la realidad. En un objeto ancho, un error de pocos píxeles apenas se nota. En un hilo, lo cambia todo.</p>
+      <label class="valor" for="desvio">Desvío de la predicción: <output id="pixeles" for="desvio">3 px</output></label>
+      <input id="desvio" type="range" min="0" max="8" step="0.5" value="3">
+    </div>
+    <div class="bandas" aria-live="off">
+      <div class="banda"><p>Instrumento, 80 px de ancho</p><div class="tira" style="--w:80"><i></i><b></b></div><strong id="iouAncho">93 %</strong></div>
+      <div class="banda"><p>Hilo, 8 px de ancho</p><div class="tira" style="--w:8"><i></i><b></b></div><strong id="iouFino">45 %</strong></div>
+      <figcaption>Contorno: posición real. Azul: predicción. Cálculo geométrico con dos bandas rectas, no un resultado de la tesis.</figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="proyectos" class="gris">
+  <div class="ancho">
+  <h2>Proyectos</h2>
+
+  <article class="proyecto">
+    <figure class="ventana"><video class="medio" src="video/cutinthemiddle.mp4" poster="img/cutinthemiddle.webp" width="1440" height="900" muted loop playsinline preload="none" aria-label="CutintheMiddle reproduciendo un corto animado, con su línea de tiempo"></video></figure>
+    <div>
+      <h3>CutintheMiddle</h3>
+      <p>Editor de vídeo para Mac que automatiza el primer montaje: elimina silencios, iguala el volumen y genera subtítulos. También quita fondos, separa la voz de la música y entiende órdenes escritas.</p>
+      <p>Los cortes no modifican el archivo original, así que son inmediatos y reversibles. La vista previa y la exportación usan los mismos cálculos, y todo funciona en local, sin subir nada.</p>
+      <p class="tecnica">Python, JavaScript, FFmpeg, Whisper</p>
+      <a class="ver" href="proyectos/cutinthemiddle.html">Ver la ficha de CutintheMiddle</a>
+    </div>
+  </article>
+
+  <article class="proyecto">
+    <figure class="ventana"><img class="medio" src="img/jobeira.webp" width="1600" height="1025" loading="lazy" alt="Ventana de Jobeira, con ofertas de ejemplo puntuadas y el detalle de una"><figcaption>Ofertas inventadas, para la demostración.</figcaption></figure>
+    <div>
+      <h3>Jobeira</h3>
+      <p>Aplicación de Mac que reúne las ofertas de más de 140 empresas, las ordena según lo que encajan con un CV, rellena la solicitud y sigue cada candidatura.</p>
+      <p>Cada nota de 0 a 100 se explica: qué requisitos se cumplen, cuáles faltan y qué pesa más. Usa reglas legibles en lugar de un modelo de lenguaje, para que el resultado sea estable. Nunca envía nada por su cuenta.</p>
+      <p class="tecnica">Python, JavaScript, fuentes públicas</p>
+      <a class="ver" href="proyectos/jobeira.html">Ver la ficha de Jobeira</a>
+    </div>
+  </article>
+
+  <article class="proyecto">
+    <figure class="ventana"><img class="medio" src="img/cartomeiga.webp" width="1600" height="1040" loading="lazy" alt="Pantalla de estrategias de Cartomeiga, con seis cuentas simuladas y una orden de 1.000 euros simulados"></figure>
+    <div>
+      <h3>Cartomeiga</h3>
+      <p>Aplicación de Mac para analizar la bolsa y probar estrategias con dinero simulado. Está en desarrollo.</p>
+      <p>Antes de cada decisión calcula cuánto se puede perder y con qué probabilidad. No promete ganancias: parte de que ninguna estrategia tiene ventaja hasta que lo demuestre durante 90 días.</p>
+      <p class="tecnica">Python, JavaScript, simulación estadística</p>
+      <a class="ver" href="proyectos/cartomeiga.html">Ver la ficha de Cartomeiga</a>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section id="experiencia" class="ancho">
+  <h2>Experiencia y formación</h2>
+  <ol class="tabla">
+    <li><span>2025 – actualidad</span><h3>Keio University</h3><p>Máster en Ingeniería, en visión por computador y biomedicina. Tokio. Finalización prevista en el curso 2026/27.</p></li>
+    <li><span>2024 – actualidad</span><h3>Universidad Politécnica de Madrid</h3><p>Máster Universitario en Ingeniería de Telecomunicación, en inglés. Doble titulación con Keio.</p></li>
+    <li><span>2024 – 2025</span><h3>Tragsatec</h3><p>Prácticas en ingeniería de inteligencia artificial, dedicadas a automatizar procesos internos.</p></li>
+    <li><span>2023 – 2024</span><h3>GMV</h3><p>Prácticas en ingeniería de software para sistemas embebidos y su seguridad.</p></li>
+    <li><span>2020 – 2024</span><h3>Universidad Politécnica de Madrid</h3><p>Grado en Ingeniería de Tecnologías y Servicios de Telecomunicación, programa bilingüe.</p></li>
+  </ol>
+  <dl class="areas">
+    <div><dt>Visión e inteligencia artificial</dt><dd>PyTorch, OpenCV, Scikit-Learn, segmentación semántica, modelos de lenguaje, RAG</dd></div>
+    <div><dt>Sistemas</dt><dd>Linux embebido, Yocto, U-Boot, STM32, Docker, Kubernetes, Git</dd></div>
+    <div><dt>Programación</dt><dd>Python, C, C++, Java, JavaScript, Swift, MATLAB, SQL, Bash</dd></div>
+    <div><dt>Idiomas</dt><dd>Español nativo, inglés C1</dd></div>
+  </dl>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="ancho">
+    <h2>Contacto</h2>
+    <a href="https://www.linkedin.com/in/ericmiguel4b82671a4/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/eriicom" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<script src="js/textos.js"></script>
+<script src="js/portada.js"></script>
+<script src="js/pagina.js"></script>
+<script src="js/iou.js"></script>
+</body>
+</html>

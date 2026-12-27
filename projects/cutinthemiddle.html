@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutintheMiddle, Eric Ordás</title>
+<meta name="description" content="A video editor for Mac that makes the first cut by itself and offers, free and offline, features that are usually paid for.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3d3ce' d='M0 0h16v32H0z'/%3E%3Cpath d='M16 0h16v32H16z'/%3E%3Cpath d='M0 21c9 0 9-10 16-10' stroke='%23888' stroke-width='4' fill='none'/%3E%3Cpath d='M16 11c7 0 7 10 16 10' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="caso">
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header>
+  <a class="nombre" href="../en.html">Eric Ordás</a>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu">
+    <a href="../en.html#investigacion">Research</a>
+    <a href="../en.html#proyectos" aria-current="true">Projects</a>
+    <a href="../en.html#experiencia">Experience</a>
+    <a href="../en.html#contacto">Contact</a>
+    <a class="idioma" href="../proyectos/cutinthemiddle.html" lang="es" hreflang="es">Español</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="apertura"><div class="ancho">
+  <h1>CutintheMiddle</h1>
+  <p>A video editor for Mac that makes the first cut by itself and offers, free and offline, features that are usually paid for.</p>
+</div></div>
+<div class="ancho estreno">
+  <figure><video class="medio" src="../video/cutinthemiddle.mp4" poster="../img/cutinthemiddle.webp" width="1440" height="900" muted loop playsinline preload="metadata" aria-label="CutintheMiddle playing an animated short, with its timeline"></video></figure>
+  <dl class="datos">
+    <div><dt>What it is</dt><dd>Mac app</dd></div>
+    <div><dt>Status</dt><dd>Finished, version 0.10</dd></div>
+    <div><dt>Interface</dt><dd>JavaScript</dd></div>
+    <div><dt>Engine</dt><dd>Python, FFmpeg and local models</dd></div>
+  </dl>
+</div>
+
+<section class="ancho">
+  <div class="entrada">
+    <h2>The first hours of an edit are mechanical</h2>
+    <div>
+      <p>Finding pauses, cutting them, evening out the volume and typing subtitles takes much of the time and calls for no creative decision. CutintheMiddle does that part and leaves an ordinary edit, in which everything can be moved, corrected or undone.</p>
+      <p>Then it is refined by hand: 21 transitions with sound, colour filters, animated text, video over video, music that drops when someone speaks, and subtitles that trim the video when deleted. It exports up to 4K, with no watermarks or accounts.</p>
+    </div>
+  </div>
+  <figure class="doble ventana"><img src="../img/cutinthemiddle-palabras.webp" width="1440" height="900" loading="lazy" alt="The panel for typed requests: a sentence asking to remove silences and use warm colours, turned into two commands, with the silences marked in red on the timeline"><figcaption>A typed sentence becomes editing commands, and the app shows what it understood before doing it. In red, the silences it is about to remove. The interface is in Spanish.</figcaption></figure>
+  <figure class="demo">
+    <div>
+      <h3>Removing silences</h3>
+      <p>A pause is only cut if it lasts long enough, and a little air is always left so that the start of a word is never clipped.</p>
+      <label class="valor" for="minimo">Cut pauses longer than <output id="minimoTexto" for="minimo">0,4 s</output></label>
+      <input id="minimo" type="range" min="0.2" max="1.2" step="0.1" value="0.4">
+    </div>
+    <div class="pistas">
+      <p><span>Original</span><output id="antes"></output></p>
+      <div class="pista" id="original"></div>
+      <p><span>Edit</span><output id="despues"></output></p>
+      <div class="pista" id="montaje"></div>
+      <figcaption>The voice from a short film of my own, with the same calculation the editor uses.</figcaption>
+    </div>
+  </figure>
+</section>
+
+<section class="ancho">
+  <h2>Decisions</h2>
+  <dl class="razones">
+    <div><dt>The original video is never touched</dt><dd>What gets edited is a list of pieces, each with a start and an end. That is why cuts are instant, undoing costs nothing and nothing is lost.</dd></div>
+    <div><dt>What you see is what you export</dt><dd>The preview and the export come from the same calculations. Doing them twice would have been quicker to write, and a constant source of mismatches.</dd></div>
+    <div><dt>Cuts aligned to the frame</dt><dd>If each cut is rounded on its own, the sound drifts away from the picture. Aligning them to exact frames keeps the error from adding up.</dd></div>
+    <div><dt>A calculation before an AI</dt><dd>Silence is measured, typed requests are understood with rules and a green screen is removed with arithmetic. Models are kept for what needs them: transcribing, cutting out a person, separating voice from music and reading a text aloud. They all run on the computer, without uploading the video.</dd></div>
+  </dl>
+</section>
+
+<a class="siguiente" href="jobeira.html"><div class="ancho"><span>Next project</span><b>Jobeira</b></div></a>
+</main>
+
+<script src="../js/textos.js"></script>
+<script src="../js/pagina.js"></script>
+<script src="../js/datos-voz.js"></script>
+<script src="../js/cortes.js"></script>
+</body>
+</html>

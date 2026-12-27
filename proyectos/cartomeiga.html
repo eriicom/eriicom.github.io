@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartomeiga, Eric Ordás</title>
+<meta name="description" content="Aplicación de Mac para analizar la bolsa y probar estrategias con dinero simulado, que enseña el riesgo antes que la ganancia. En desarrollo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3d3ce' d='M0 0h16v32H0z'/%3E%3Cpath d='M16 0h16v32H16z'/%3E%3Cpath d='M0 21c9 0 9-10 16-10' stroke='%23888' stroke-width='4' fill='none'/%3E%3Cpath d='M16 11c7 0 7 10 16 10' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="caso">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <a class="nombre" href="../index.html">Eric Ordás</a>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu">
+    <a href="../index.html#investigacion">Investigación</a>
+    <a href="../index.html#proyectos" aria-current="true">Proyectos</a>
+    <a href="../index.html#experiencia">Experiencia</a>
+    <a href="../index.html#contacto">Contacto</a>
+    <a class="idioma" href="../projects/cartomeiga.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="apertura"><div class="ancho">
+  <h1>Cartomeiga</h1>
+  <p>Aplicación de Mac para analizar la bolsa y probar estrategias con dinero simulado, que enseña el riesgo antes que la ganancia. En desarrollo.</p>
+</div></div>
+<div class="ancho estreno">
+  <figure><img class="medio" src="../img/cartomeiga.webp" width="1600" height="1040" alt="Pantalla de estrategias: seis cuentas simuladas con su valor y sus semanas en positivo, y al lado una orden de 1.000 euros simulados"></figure>
+  <dl class="datos">
+    <div><dt>Qué es</dt><dd>Aplicación de Mac</dd></div>
+    <div><dt>Estado</dt><dd>En desarrollo, con dinero simulado</dd></div>
+    <div><dt>Interfaz</dt><dd>JavaScript</dd></div>
+    <div><dt>Motor</dt><dd>Python, NumPy, pandas</dd></div>
+  </dl>
+</div>
+
+<section class="ancho">
+  <div class="entrada">
+    <h2>Cuánto se puede perder, antes de decidir</h2>
+    <div>
+      <p>Cartomeiga sigue cientos de mercados y varias estrategias de inversión. De cada una dice con qué probabilidad se gana, qué pasa si va muy mal y qué cantidad respeta el límite que uno se ha puesto.</p>
+      <p>No está conectada a ningún bróker. Hasta ahora ninguna estrategia ha demostrado superar al mercado, y la aplicación lo recuerda siempre: «Dinero real: 0 €, todavía no».</p>
+    </div>
+  </div>
+  <figure class="doble ventana"><img src="../img/cartomeiga-semana.webp" width="1600" height="1040" loading="lazy" alt="Pantalla de la semana: qué invertir de cada 10 euros simulados, con un 57 % de probabilidad de ganar y un 43 % de perder"><figcaption>Cada semana propone un reparto y enseña cuánto se gana y cuánto se pierde en los casos extremos.</figcaption></figure>
+</section>
+<section class="simulacion"><div class="ancho">
+  <figure>
+    <div class="cabeza">
+      <h3>Qué puede pasar con 1.000 € en Bitcoin</h3>
+      <form id="plazos" autocomplete="off">
+        <div class="opciones" role="radiogroup" aria-label="Plazo">
+          <label><input type="radio" name="plazo" value="7">1 semana</label>
+          <label><input type="radio" name="plazo" value="30" checked>1 mes</label>
+          <label><input type="radio" name="plazo" value="90">3 meses</label>
+        </div>
+        <button class="boton">Repetir</button>
+      </form>
+    </div>
+    <div id="abanico"><canvas aria-hidden="true"></canvas></div>
+    <dl class="resultado">
+      <div><dt>Probabilidad de ganar</dt><dd id="ganar"></dd></div>
+      <div><dt>Si va muy mal</dt><dd id="malo"></dd></div>
+      <div><dt>Lo normal</dt><dd id="medio"></dd></div>
+      <div><dt>Si va muy bien</dt><dd id="bueno"></dd></div>
+    </dl>
+    <figcaption>4.000 futuros posibles, calculados en esta página remezclando trozos de cinco días reales de 2025 y 2026. Muy mal y muy bien son 1 de cada 20 veces. Se dibujan 60. No es una recomendación.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="ancho">
+  <h2>Decisiones</h2>
+  <dl class="razones">
+    <div><dt>Sin suponer ninguna ventaja</dt><dd>A los datos pasados se les resta su subida media antes de simular. Que algo haya subido no se cuenta como ganancia futura, así que la probabilidad ronda el 50 % y los costes la bajan.</dd></div>
+    <div><dt>Trozos de cinco días, no días sueltos</dt><dd>Las malas rachas vienen seguidas. Remezclar días sueltos las borraría y haría parecer el riesgo menor de lo que es.</dd></div>
+    <div><dt>Se corrige sola, pero con permiso de los datos</dt><dd>Cada semana revisa si sus probabilidades aciertan y propone un ajuste. Solo lo acepta si mejora en casos que no había visto. En la primera revisión rechazó los dos que propuso.</dd></div>
+    <div><dt>Requisitos escritos de antemano</dt><dd>Lo que una estrategia debe cumplir en 90 días se decidió antes de empezar, para no mover la portería al ver los resultados.</dd></div>
+  </dl>
+</section>
+
+<a class="siguiente" href="cutinthemiddle.html"><div class="ancho"><span>Siguiente proyecto</span><b>CutintheMiddle</b></div></a>
+</main>
+
+<script src="../js/textos.js"></script>
+<script src="../js/pagina.js"></script>
+<script src="../js/datos-bitcoin.js"></script>
+<script src="../js/simulacion.js"></script>
+</body>
+</html>

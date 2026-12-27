@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutintheMiddle, Eric Ordás</title>
+<meta name="description" content="Editor de vídeo para Mac que hace el primer montaje solo y reúne, gratis y en local, funciones que suelen ser de pago.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3d3ce' d='M0 0h16v32H0z'/%3E%3Cpath d='M16 0h16v32H16z'/%3E%3Cpath d='M0 21c9 0 9-10 16-10' stroke='%23888' stroke-width='4' fill='none'/%3E%3Cpath d='M16 11c7 0 7 10 16 10' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="caso">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <a class="nombre" href="../index.html">Eric Ordás</a>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu">
+    <a href="../index.html#investigacion">Investigación</a>
+    <a href="../index.html#proyectos" aria-current="true">Proyectos</a>
+    <a href="../index.html#experiencia">Experiencia</a>
+    <a href="../index.html#contacto">Contacto</a>
+    <a class="idioma" href="../projects/cutinthemiddle.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="apertura"><div class="ancho">
+  <h1>CutintheMiddle</h1>
+  <p>Editor de vídeo para Mac que hace el primer montaje solo y reúne, gratis y en local, funciones que suelen ser de pago.</p>
+</div></div>
+<div class="ancho estreno">
+  <figure><video class="medio" src="../video/cutinthemiddle.mp4" poster="../img/cutinthemiddle.webp" width="1440" height="900" muted loop playsinline preload="metadata" aria-label="CutintheMiddle reproduciendo un corto animado, con su línea de tiempo"></video></figure>
+  <dl class="datos">
+    <div><dt>Qué es</dt><dd>Aplicación de Mac</dd></div>
+    <div><dt>Estado</dt><dd>Terminada, versión 0.10</dd></div>
+    <div><dt>Interfaz</dt><dd>JavaScript</dd></div>
+    <div><dt>Motor</dt><dd>Python, FFmpeg y modelos en local</dd></div>
+  </dl>
+</div>
+
+<section class="ancho">
+  <div class="entrada">
+    <h2>Las primeras horas de un montaje son mecánicas</h2>
+    <div>
+      <p>Buscar pausas, cortarlas, igualar el volumen y escribir subtítulos ocupa buena parte del tiempo y no requiere ninguna decisión creativa. CutintheMiddle hace esa parte y deja un montaje normal, en el que todo se puede mover, corregir o deshacer.</p>
+      <p>Después se afina a mano: 21 transiciones con sonido, filtros de color, textos animados, vídeo sobre vídeo, música que baja cuando alguien habla y subtítulos que recortan el vídeo al borrarlos. Se exporta hasta en 4K, sin marcas de agua ni cuentas.</p>
+    </div>
+  </div>
+  <figure class="doble ventana"><img src="../img/cutinthemiddle-palabras.webp" width="1440" height="900" loading="lazy" alt="El panel Dilo con tus palabras: la frase «quita los silencios y ponle color cálido» convertida en dos órdenes, con los silencios marcados en rojo en la línea de tiempo"><figcaption>«Dilo con tus palabras» convierte una frase en órdenes de montaje y enseña lo que ha entendido antes de hacerlo. En rojo, los silencios que va a quitar.</figcaption></figure>
+  <figure class="demo">
+    <div>
+      <h3>Quitar silencios</h3>
+      <p>Una pausa solo se corta si dura lo suficiente, y siempre se deja un poco de aire para no comerse el principio de las palabras.</p>
+      <label class="valor" for="minimo">Cortar pausas de más de <output id="minimoTexto" for="minimo">0,4 s</output></label>
+      <input id="minimo" type="range" min="0.2" max="1.2" step="0.1" value="0.4">
+    </div>
+    <div class="pistas">
+      <p><span>Original</span><output id="antes"></output></p>
+      <div class="pista" id="original"></div>
+      <p><span>Montaje</span><output id="despues"></output></p>
+      <div class="pista" id="montaje"></div>
+      <figcaption>Voz de un corto propio, con el mismo cálculo que usa el editor.</figcaption>
+    </div>
+  </figure>
+</section>
+
+<section class="ancho">
+  <h2>Decisiones</h2>
+  <dl class="razones">
+    <div><dt>El vídeo original nunca se toca</dt><dd>Lo que se edita es una lista de trozos, con su inicio y su final. Por eso cortar es inmediato, deshacer es gratis y nada se pierde.</dd></div>
+    <div><dt>Lo que se ve es lo que se exporta</dt><dd>La vista previa y la exportación salen de los mismos cálculos. Hacerlos dos veces habría sido más rápido de escribir, y una fuente constante de diferencias.</dd></div>
+    <div><dt>Cortes ajustados al fotograma</dt><dd>Si cada corte se redondea por su cuenta, el sonido se va separando de la imagen. Ajustarlos a fotogramas exactos evita que el desfase se acumule.</dd></div>
+    <div><dt>Antes un cálculo que una IA</dt><dd>El silencio se mide, las órdenes escritas se entienden con reglas y una pantalla verde se quita con una cuenta. Los modelos se reservan para lo que los necesita: transcribir, recortar a una persona, separar la voz de la música y leer un texto. Todos funcionan en el ordenador, sin subir el vídeo.</dd></div>
+  </dl>
+</section>
+
+<a class="siguiente" href="jobeira.html"><div class="ancho"><span>Siguiente proyecto</span><b>Jobeira</b></div></a>
+</main>
+
+<script src="../js/textos.js"></script>
+<script src="../js/pagina.js"></script>
+<script src="../js/datos-voz.js"></script>
+<script src="../js/cortes.js"></script>
+</body>
+</html>

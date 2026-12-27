@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobeira, Eric Ordás</title>
+<meta name="description" content="Aplicación de Mac que lee las ofertas de más de 140 empresas, dice cuáles encajan con un CV y por qué, y rellena la solicitud.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3d3ce' d='M0 0h16v32H0z'/%3E%3Cpath d='M16 0h16v32H16z'/%3E%3Cpath d='M0 21c9 0 9-10 16-10' stroke='%23888' stroke-width='4' fill='none'/%3E%3Cpath d='M16 11c7 0 7 10 16 10' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="caso">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header>
+  <a class="nombre" href="../index.html">Eric Ordás</a>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu">
+    <a href="../index.html#investigacion">Investigación</a>
+    <a href="../index.html#proyectos" aria-current="true">Proyectos</a>
+    <a href="../index.html#experiencia">Experiencia</a>
+    <a href="../index.html#contacto">Contacto</a>
+    <a class="idioma" href="../projects/jobeira.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="apertura"><div class="ancho">
+  <h1>Jobeira</h1>
+  <p>Aplicación de Mac que lee las ofertas de más de 140 empresas, dice cuáles encajan con un CV y por qué, y rellena la solicitud.</p>
+</div></div>
+<div class="ancho estreno">
+  <figure><img class="medio" src="../img/jobeira.webp" width="1600" height="1025" alt="Ventana de Jobeira, con ofertas de ejemplo puntuadas y el detalle de una"><figcaption>Ofertas inventadas, para la demostración.</figcaption></figure>
+  <dl class="datos">
+    <div><dt>Qué es</dt><dd>Aplicación de Mac</dd></div>
+    <div><dt>Estado</dt><dd>En uso, versión 0.8</dd></div>
+    <div><dt>Interfaz</dt><dd>JavaScript</dd></div>
+    <div><dt>Motor</dt><dd>Python y fuentes públicas de empleo</dd></div>
+  </dl>
+</div>
+
+<section class="ancho">
+  <div class="entrada">
+    <h2>Muchas ofertas, pocas que encajan</h2>
+    <div>
+      <p>Cada empresa publica en su propia página y muchas ofertas esconden el requisito que las descarta en el último párrafo. Jobeira las reúne, lee la descripción entera y las ordena.</p>
+      <p>De cada una enseña qué habilidades se tienen, cuáles faltan y qué avisos hay: años de experiencia, idiomas o un puesto de más nivel. También el sueldo, y si es una estimación, lo avisa.</p>
+      <p>Al elegir una, abre el formulario de la empresa y lo rellena con los datos guardados. Revisar y enviar queda en manos de la persona. Después, la candidatura pasa a una pestaña donde se sigue su avance.</p>
+    </div>
+  </div>
+  <figure class="doble ventana"><img src="../img/jobeira-enviadas.webp" width="1600" height="1025" loading="lazy" alt="Pestaña de enviadas: una candidatura con sus cuatro pasos, enviada, respuesta, entrevista y oferta"><figcaption>Cada candidatura enviada tiene sus pasos y sus notas. Datos de ejemplo.</figcaption></figure>
+  <figure class="demo">
+    <form id="nota" autocomplete="off">
+      <h3>De dónde sale la nota</h3>
+      <p>Prácticas de visión por computador. La oferta pide cinco cosas, y las raras pesan más: OpenCV dice más de alguien que Python.</p>
+      <fieldset><legend>El CV incluye</legend><div class="opciones">
+        <label><input type="checkbox" name="habilidad" value="Python" checked>Python</label>
+        <label><input type="checkbox" name="habilidad" value="PyTorch" checked>PyTorch</label>
+        <label><input type="checkbox" name="habilidad" value="OpenCV" checked>OpenCV</label>
+        <label><input type="checkbox" name="habilidad" value="Docker">Docker</label>
+        <label><input type="checkbox" name="habilidad" value="C++">C++</label>
+      </div></fieldset>
+      <fieldset><legend>Años de experiencia que faltan</legend><div class="opciones">
+        <label><input type="radio" name="anios" value="0" checked>0</label>
+        <label><input type="radio" name="anios" value="1">1</label>
+        <label><input type="radio" name="anios" value="2">2</label>
+        <label><input type="radio" name="anios" value="3">3 o más</label>
+      </div></fieldset>
+      <fieldset><legend>Idiomas</legend><div class="opciones">
+        <label><input type="checkbox" name="idioma" value="1">Exige uno que falta</label>
+      </div></fieldset>
+    </form>
+    <div class="nota">
+      <output id="total" form="nota">0</output>
+      <dl>
+        <div style="--max:55"><dt>Habilidades, hasta 55</dt><dd id="habilidades"></dd></div>
+        <div style="--max:30"><dt>Tipo de puesto, hasta 30</dt><dd id="puesto"></dd></div>
+        <div style="--max:15"><dt>Nivel, hasta 15</dt><dd id="nivel"></dd></div>
+      </dl>
+      <p class="rebajas"><span id="porAnios" hidden>× 0,7 por la experiencia</span><span id="porIdioma" hidden>× 0,6 por el idioma</span></p>
+      <figcaption>La fórmula es la de la aplicación. La oferta y la rareza de cada habilidad son inventadas.</figcaption>
+    </div>
+  </figure>
+</section>
+
+<section class="ancho">
+  <h2>Decisiones</h2>
+  <dl class="razones">
+    <div><dt>Reglas que se pueden leer</dt><dd>Un modelo de lenguaje daría una nota sin poder justificarla, y distinta cada vez. Aquí cada punto tiene un motivo, y si uno no convence se cambia.</dd></div>
+    <div><dt>El CV solo sale para solicitar un puesto</dt><dd>Se lee y se guarda en el ordenador, y no pasa por ningún servicio de IA. Solo se adjunta en el formulario de la empresa elegida, y la aplicación nunca pulsa enviar.</dd></div>
+    <div><dt>Acertar una de una vale menos que ocho de nueve</dt><dd>Una oferta que solo menciona Python no puede salir la primera por coincidir en todo. La fórmula descuenta las descripciones que dicen poco.</dd></div>
+    <div><dt>Fuentes públicas y texto desconfiado</dt><dd>Usa las API que ofrecen las bolsas de empleo y respeta lo que cada web permite leer a un programa. Y lo que llega de fuera se trata siempre como texto, nunca como código.</dd></div>
+  </dl>
+</section>
+
+<a class="siguiente" href="cartomeiga.html"><div class="ancho"><span>Siguiente proyecto</span><b>Cartomeiga</b></div></a>
+</main>
+
+<script src="../js/textos.js"></script>
+<script src="../js/pagina.js"></script>
+<script src="../js/nota.js"></script>
+</body>
+</html>

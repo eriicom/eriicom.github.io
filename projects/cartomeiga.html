@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartomeiga, Eric Ordás</title>
+<meta name="description" content="A Mac app for analysing the stock market and testing strategies with simulated money, which shows the risk before the gain. In development.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3d3ce' d='M0 0h16v32H0z'/%3E%3Cpath d='M16 0h16v32H16z'/%3E%3Cpath d='M0 21c9 0 9-10 16-10' stroke='%23888' stroke-width='4' fill='none'/%3E%3Cpath d='M16 11c7 0 7 10 16 10' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="caso">
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header>
+  <a class="nombre" href="../en.html">Eric Ordás</a>
+  <button id="abrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu">
+    <a href="../en.html#investigacion">Research</a>
+    <a href="../en.html#proyectos" aria-current="true">Projects</a>
+    <a href="../en.html#experiencia">Experience</a>
+    <a href="../en.html#contacto">Contact</a>
+    <a class="idioma" href="../proyectos/cartomeiga.html" lang="es" hreflang="es">Español</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="apertura"><div class="ancho">
+  <h1>Cartomeiga</h1>
+  <p>A Mac app for analysing the stock market and testing strategies with simulated money, which shows the risk before the gain. In development.</p>
+</div></div>
+<div class="ancho estreno">
+  <figure><img class="medio" src="../img/cartomeiga.webp" width="1600" height="1040" alt="Strategies screen: six simulated accounts with their value and winning weeks, next to a simulated 1,000 euro order"><figcaption>The interface is in Spanish.</figcaption></figure>
+  <dl class="datos">
+    <div><dt>What it is</dt><dd>Mac app</dd></div>
+    <div><dt>Status</dt><dd>In development, with simulated money</dd></div>
+    <div><dt>Interface</dt><dd>JavaScript</dd></div>
+    <div><dt>Engine</dt><dd>Python, NumPy, pandas</dd></div>
+  </dl>
+</div>
+
+<section class="ancho">
+  <div class="entrada">
+    <h2>How much could be lost, before deciding</h2>
+    <div>
+      <p>Cartomeiga follows hundreds of markets and several investment strategies. For each one it tells how likely it is to win, what happens if it goes very badly and what amount respects the limit you have set.</p>
+      <p>It is not connected to any broker. So far no strategy has proved better than the market, and the app always says so: “Real money: €0, not yet”.</p>
+    </div>
+  </div>
+  <figure class="doble ventana"><img src="../img/cartomeiga-semana.webp" width="1600" height="1040" loading="lazy" alt="This week’s screen: what to invest out of every 10 simulated euros, with a 57% chance of winning and a 43% chance of losing"><figcaption>Every week it suggests a split, and shows how much is won and lost in the extreme cases.</figcaption></figure>
+</section>
+<section class="simulacion"><div class="ancho">
+  <figure>
+    <div class="cabeza">
+      <h3>What can happen to €1,000 in Bitcoin</h3>
+      <form id="plazos" autocomplete="off">
+        <div class="opciones" role="radiogroup" aria-label="Period">
+          <label><input type="radio" name="plazo" value="7">1 week</label>
+          <label><input type="radio" name="plazo" value="30" checked>1 month</label>
+          <label><input type="radio" name="plazo" value="90">3 months</label>
+        </div>
+        <button class="boton">Run again</button>
+      </form>
+    </div>
+    <div id="abanico"><canvas aria-hidden="true"></canvas></div>
+    <dl class="resultado">
+      <div><dt>Chance of winning</dt><dd id="ganar"></dd></div>
+      <div><dt>If it goes very badly</dt><dd id="malo"></dd></div>
+      <div><dt>Typical</dt><dd id="medio"></dd></div>
+      <div><dt>If it goes very well</dt><dd id="bueno"></dd></div>
+    </dl>
+    <figcaption>4,000 possible futures, computed on this page by reshuffling five-day pieces of real data from 2025 and 2026. Very badly and very well are 1 in 20 each. 60 are drawn. This is not a recommendation.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="ancho">
+  <h2>Decisions</h2>
+  <dl class="razones">
+    <div><dt>No edge assumed</dt><dd>The average rise is subtracted from past data before simulating. A past gain is not counted as a future one, so the probability sits around 50% and costs push it down.</dd></div>
+    <div><dt>Five-day pieces, not single days</dt><dd>Bad runs come together. Reshuffling single days would erase them and make the risk look smaller than it is.</dd></div>
+    <div><dt>It corrects itself, if the data allow it</dt><dd>Every week it checks whether its probabilities hold and proposes an adjustment. It is only accepted if it improves cases not seen before. In the first review, both proposals were rejected.</dd></div>
+    <div><dt>Requirements written beforehand</dt><dd>What a strategy must achieve in 90 days was decided before starting, so that the goalposts cannot move once the results are in.</dd></div>
+  </dl>
+</section>
+
+<a class="siguiente" href="cutinthemiddle.html"><div class="ancho"><span>Next project</span><b>CutintheMiddle</b></div></a>
+</main>
+
+<script src="../js/textos.js"></script>
+<script src="../js/pagina.js"></script>
+<script src="../js/datos-bitcoin.js"></script>
+<script src="../js/simulacion.js"></script>
+</body>
+</html>
